@@ -26,7 +26,11 @@ Set the server variables in `.env` and run `npm run dev`. Open the Vite URL, usu
 
 Restart the server after changing configuration. Keep credentials out of Git, client code, and all `VITE_` variables. The editor works without a key, but generation returns a configuration error until OpenAI is configured. Example chips only fill the editor.
 
-### Production
+### Deploy on Vercel
+
+Import the DSAA repository and use the repository root as the project root. The checked-in Vercel config builds the Vite frontend into `dist/client` and maps `/api/health` and `/api/solutions` to Node.js functions. Add `OPENAI_API_KEY` and, if you want web research, `TAVILY_API_KEY` in the Vercel project’s environment settings for the environments you deploy. Deploy from `main`, then open the homepage and check that `/api/health` returns `{"ok":true}`.
+
+### Standalone Node hosting
 
 Run `npm ci`, `npm run build`, then `npm start` in the repository root. Express serves the built React app and API together. Use a Node host with outbound HTTPS and an upstream request timeout above 225 seconds. A static-only host cannot run the API. Check server availability at `GET /api/health`. This endpoint does not check provider access.
 
